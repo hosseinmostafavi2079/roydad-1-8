@@ -59,5 +59,6 @@ export interface AdminUser {
 export interface SystemConfig {
   appName: string;
   primaryColor: string; // Hex Code
+  darkMode: boolean; // New: Dark Mode Toggle
   admins: AdminUser[];
 }

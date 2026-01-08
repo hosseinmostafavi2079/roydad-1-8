@@ -21,6 +21,7 @@ import AdminSettings from './components/AdminSettings';
 const DEFAULT_CONFIG: SystemConfig = {
     appName: 'ایوند پلاس',
     primaryColor: '#2563eb', // Blue-600
+    darkMode: false,
     admins: [
         { id: '1', name: 'مدیر اصلی', phone: '09121111111', password: 'admin' }
     ]
@@ -65,7 +66,7 @@ const App = () => {
 
   // Apply Theme Effect
   useEffect(() => {
-    applyTheme(systemConfig.primaryColor);
+    applyTheme(systemConfig.primaryColor, systemConfig.darkMode);
     localStorage.setItem('app_config', JSON.stringify(systemConfig));
     document.title = systemConfig.appName;
   }, [systemConfig]);
@@ -289,14 +290,14 @@ const App = () => {
   const renderEventList = () => (
     <div className="animate-fadeIn">
       {filteredEvents.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-gray-300">
+        <div className="text-center py-16 bg-white dark:bg-slate-800 rounded-2xl border border-dashed border-gray-300 dark:border-slate-700">
            <div className="flex justify-center mb-4">
-               <div className="p-4 bg-gray-50 rounded-full">
-                  <Search className="w-8 h-8 text-gray-400" />
+               <div className="p-4 bg-gray-50 dark:bg-slate-700 rounded-full">
+                  <Search className="w-8 h-8 text-gray-400 dark:text-slate-400" />
                </div>
            </div>
-           <h3 className="text-lg font-bold text-gray-700">هیچ رویدادی با این مشخصات یافت نشد</h3>
-           <p className="text-gray-500 mt-2">لطفاً جستجو یا فیلترهای خود را تغییر دهید</p>
+           <h3 className="text-lg font-bold text-gray-700 dark:text-gray-200">هیچ رویدادی با این مشخصات یافت نشد</h3>
+           <p className="text-gray-500 dark:text-gray-400 mt-2">لطفاً جستجو یا فیلترهای خود را تغییر دهید</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -306,11 +307,11 @@ const App = () => {
               <div 
                 key={event.id} 
                 onClick={() => handleEventClick(event.id)}
-                className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-2xl hover:border-primary/20 hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col h-full relative"
+                className="group bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden hover:shadow-2xl hover:border-primary/20 hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col h-full relative"
               >
                 <button 
                     onClick={(e) => handleShareClick(e, event)}
-                    className="absolute top-4 left-4 z-10 p-2 bg-white/80 hover:bg-white text-gray-700 hover:text-primary rounded-full backdrop-blur-sm shadow-sm transition-all duration-300 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0"
+                    className="absolute top-4 left-4 z-10 p-2 bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200 hover:text-primary rounded-full backdrop-blur-sm shadow-sm transition-all duration-300 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0"
                     title="اشتراک‌گذاری"
                 >
                     <Share2 className="w-4 h-4" />
@@ -336,10 +337,10 @@ const App = () => {
                   </div>
                 </div>
                 <div className="p-5 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
                     {event.title}
                   </h3>
-                  <div className="space-y-2 mt-auto text-gray-500 text-sm">
+                  <div className="space-y-2 mt-auto text-gray-500 dark:text-gray-400 text-sm">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4" />
                       <span>{formatDateTimeDisplay(event.dateTime)}</span>
@@ -348,7 +349,7 @@ const App = () => {
                       <MapPin className="w-4 h-4" />
                       <span>{event.location}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                       <Users className="w-4 h-4" />
                       <span>ظرفیت: {event.registeredCount} / {event.capacity} نفر</span>
                     </div>
@@ -373,14 +374,14 @@ const App = () => {
         <div className="flex items-center justify-between mb-6">
             <button 
               onClick={handleBack}
-              className="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition font-bold"
+              className="flex items-center gap-2 text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition font-bold"
             >
               <ChevronLeft className="w-5 h-5" />
               بازگشت به لیست رویدادها
             </button>
             <button 
                 onClick={(e) => handleShareClick(e, selectedEvent)}
-                className="flex items-center gap-2 text-primary bg-gray-50 px-4 py-2 rounded-xl hover:bg-gray-100 transition font-bold"
+                className="flex items-center gap-2 text-primary bg-gray-50 dark:bg-slate-800 px-4 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-700 transition font-bold"
             >
                 <Share2 className="w-4 h-4" />
                 اشتراک‌گذاری
@@ -401,55 +402,55 @@ const App = () => {
                 </div>
              </div>
 
-             <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100">
-                <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+             <div className="bg-white dark:bg-slate-800 p-8 rounded-[2rem] shadow-sm border border-gray-100 dark:border-slate-700">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                    <Info className="w-5 h-5 text-primary" />
                    درباره رویداد
                 </h2>
-                <p className="text-gray-600 leading-relaxed whitespace-pre-line text-lg text-justify">
+                <p className="text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-line text-lg text-justify">
                   {selectedEvent.description}
                 </p>
 
                 {selectedEvent.rules && (
-                  <div className="mt-8 bg-orange-50 p-6 rounded-2xl border border-orange-100">
-                     <h3 className="font-bold text-orange-800 mb-2 text-sm flex items-center gap-2">
+                  <div className="mt-8 bg-orange-50 dark:bg-orange-900/20 p-6 rounded-2xl border border-orange-100 dark:border-orange-900/30">
+                     <h3 className="font-bold text-orange-800 dark:text-orange-300 mb-2 text-sm flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4" />
                         قوانین و نکات مهم
                      </h3>
-                     <p className="text-orange-900/80 text-sm leading-relaxed">{selectedEvent.rules}</p>
+                     <p className="text-orange-900/80 dark:text-orange-200 text-sm leading-relaxed">{selectedEvent.rules}</p>
                   </div>
                 )}
              </div>
           </div>
 
           <div className="lg:col-span-1">
-             <div className="bg-white p-6 rounded-[2rem] shadow-lg border border-gray-100 sticky top-24">
+             <div className="bg-white dark:bg-slate-800 p-6 rounded-[2rem] shadow-lg border border-gray-100 dark:border-slate-700 sticky top-24">
                 
                 <div className="space-y-4 mb-8">
-                   <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
-                      <span className="text-gray-500 text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> تاریخ</span>
-                      <span className="font-bold text-gray-900" dir="ltr">{formatDateTimeDisplay(selectedEvent.dateTime)}</span>
+                   <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-slate-700 rounded-xl">
+                      <span className="text-gray-500 dark:text-gray-300 text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> تاریخ</span>
+                      <span className="font-bold text-gray-900 dark:text-white" dir="ltr">{formatDateTimeDisplay(selectedEvent.dateTime)}</span>
                    </div>
-                   <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
-                      <span className="text-gray-500 text-sm flex items-center gap-2"><CreditCard className="w-4 h-4" /> هزینه</span>
+                   <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-slate-700 rounded-xl">
+                      <span className="text-gray-500 dark:text-gray-300 text-sm flex items-center gap-2"><CreditCard className="w-4 h-4" /> هزینه</span>
                       <span className="font-bold text-primary">
                         {selectedEvent.price === 0 ? 'رایگان' : `${selectedEvent.price.toLocaleString()} تومان`}
                       </span>
                    </div>
-                   <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
-                      <span className="text-gray-500 text-sm flex items-center gap-2"><Users className="w-4 h-4" /> ظرفیت</span>
-                      <span className="font-bold text-gray-900">{selectedEvent.registeredCount} / {selectedEvent.capacity}</span>
+                   <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-slate-700 rounded-xl">
+                      <span className="text-gray-500 dark:text-gray-300 text-sm flex items-center gap-2"><Users className="w-4 h-4" /> ظرفیت</span>
+                      <span className="font-bold text-gray-900 dark:text-white">{selectedEvent.registeredCount} / {selectedEvent.capacity}</span>
                    </div>
                 </div>
 
                 {isRegistered ? (
-                   <div className="bg-green-50 text-green-700 p-4 rounded-xl text-center font-bold border border-green-200 flex flex-col items-center gap-2">
-                      <Check className="w-8 h-8 bg-white p-1 rounded-full text-green-600 shadow-sm" />
+                   <div className="bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 p-4 rounded-xl text-center font-bold border border-green-200 dark:border-green-800 flex flex-col items-center gap-2">
+                      <Check className="w-8 h-8 bg-white dark:bg-green-800 p-1 rounded-full text-green-600 dark:text-green-100 shadow-sm" />
                       شما در این رویداد ثبت‌نام کرده‌اید.
-                      <button onClick={() => setView('user_dashboard')} className="text-xs text-green-800 underline mt-1">مشاهده بلیط</button>
+                      <button onClick={() => setView('user_dashboard')} className="text-xs text-green-800 dark:text-green-200 underline mt-1">مشاهده بلیط</button>
                    </div>
                 ) : isFull ? (
-                   <div className="bg-red-50 text-red-700 p-4 rounded-xl text-center font-bold border border-red-200">
+                   <div className="bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 p-4 rounded-xl text-center font-bold border border-red-200 dark:border-red-800">
                       ظرفیت تکمیل شده است
                    </div>
                 ) : (
@@ -463,7 +464,7 @@ const App = () => {
                               ثبت‌نام در رویداد
                               <ArrowRight className="w-4 h-4" />
                            </button>
-                           <p className="text-center text-xs text-gray-400">برای ثبت‌نام شماره موبایل خود را وارد کنید</p>
+                           <p className="text-center text-xs text-gray-400 dark:text-gray-500">برای ثبت‌نام شماره موبایل خود را وارد کنید</p>
                         </div>
                      )}
 
@@ -484,14 +485,14 @@ const App = () => {
 
                      {regStep === 'phone' && (
                         <form onSubmit={handlePhoneSubmit} className="space-y-3 animate-fadeIn">
-                           <label className="text-sm font-bold text-gray-700">شماره موبایل خود را وارد کنید</label>
+                           <label className="text-sm font-bold text-gray-700 dark:text-gray-300">شماره موبایل خود را وارد کنید</label>
                            <div className="relative">
                               <input 
                                 type="tel" 
                                 value={phone}
                                 onChange={e => setPhone(enforceNumeric(e.target.value))}
                                 placeholder="09xxxxxxxxx"
-                                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary transition text-left dir-ltr font-bold text-lg"
+                                className="w-full bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary transition text-left dir-ltr font-bold text-lg dark:text-white"
                                 maxLength={11}
                                 autoFocus
                               />
@@ -506,13 +507,13 @@ const App = () => {
 
                      {regStep === 'otp' && (
                         <form onSubmit={handleOtpSubmit} className="space-y-3 animate-fadeIn">
-                           <label className="text-sm font-bold text-gray-700">کد تایید پیامک شده</label>
+                           <label className="text-sm font-bold text-gray-700 dark:text-gray-300">کد تایید پیامک شده</label>
                            <input 
                              type="text" 
                              value={otp}
                              onChange={e => setOtp(enforceNumeric(e.target.value))}
                              placeholder="- - - -"
-                             className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary transition text-center font-bold text-2xl tracking-[0.5em]"
+                             className="w-full bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary transition text-center font-bold text-2xl tracking-[0.5em] dark:text-white"
                              maxLength={4}
                              autoFocus
                            />
@@ -527,8 +528,8 @@ const App = () => {
                      {regStep === 'form' && (
                         <div className="animate-fadeIn">
                            <div className="mb-4">
-                              <h3 className="font-bold text-gray-800 mb-1">تکمیل اطلاعات</h3>
-                              <p className="text-xs text-gray-500">لطفا فرم زیر را با دقت پر کنید</p>
+                              <h3 className="font-bold text-gray-800 dark:text-gray-200 mb-1">تکمیل اطلاعات</h3>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">لطفا فرم زیر را با دقت پر کنید</p>
                            </div>
                            <DynamicFormBuilder 
                               schema={selectedEvent.formSchema} 
@@ -561,14 +562,14 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen">
-        <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+        <header className="bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700 sticky top-0 z-50 transition-colors duration-300">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <div className="flex items-center gap-2 cursor-pointer" onClick={() => setView('list')}>
                     <div className="bg-primary text-white p-1.5 rounded-lg">
                         <Calendar className="w-6 h-6" />
                     </div>
-                    <span className="text-xl font-bold text-gray-900 tracking-tight">{systemConfig.appName}</span>
+                    <span className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">{systemConfig.appName}</span>
                 </div>
                 
                 <div className="flex items-center gap-3">
@@ -579,7 +580,7 @@ const App = () => {
                            {/* Admin Navigation */}
                            <button 
                             onClick={() => setView(view.startsWith('admin') ? 'list' : 'admin_list')}
-                            className={`px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 ${view.startsWith('admin') ? 'bg-primary/10 text-primary' : 'text-gray-500 hover:bg-gray-50'}`}
+                            className={`px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 ${view.startsWith('admin') ? 'bg-primary/10 text-primary' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-700'}`}
                           >
                               {view.startsWith('admin') ? (
                                 <>
@@ -598,7 +599,7 @@ const App = () => {
                           {view.startsWith('admin') && (
                               <button 
                                 onClick={() => setView('admin_settings')}
-                                className={`p-2 rounded-lg transition ${view === 'admin_settings' ? 'text-primary bg-primary/10' : 'text-gray-400 hover:text-gray-600'}`}
+                                className={`p-2 rounded-lg transition ${view === 'admin_settings' ? 'text-primary bg-primary/10' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'}`}
                                 title="تنظیمات سیستم"
                               >
                                   <Settings className="w-5 h-5" />
@@ -609,10 +610,10 @@ const App = () => {
 
                         <button 
                           onClick={() => setView('user_dashboard')}
-                          className="flex items-center gap-2 px-3 py-2 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer"
+                          className="flex items-center gap-2 px-3 py-2 bg-gray-50 dark:bg-slate-700 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-600 transition cursor-pointer"
                         >
-                            <User className="w-5 h-5 text-gray-500" />
-                            <span className="text-sm font-bold text-gray-800">{user.name}</span>
+                            <User className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                            <span className="text-sm font-bold text-gray-800 dark:text-gray-200">{user.name}</span>
                         </button>
                         <button 
                           onClick={handleLogout}
@@ -648,8 +649,8 @@ const App = () => {
             {view === 'list' && (
                 <>
                     <div className="text-center mb-8">
-                        <h1 className="text-4xl font-black text-gray-900 mb-4">رویدادهای پیش‌رو</h1>
-                        <p className="text-gray-500 max-w-2xl mx-auto">بهترین رویدادهای آموزشی، شبکه سازی و تکنولوژی را در اینجا پیدا کنید و به سادگی ثبت‌نام کنید.</p>
+                        <h1 className="text-4xl font-black text-gray-900 dark:text-white mb-4">رویدادهای پیش‌رو</h1>
+                        <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">بهترین رویدادهای آموزشی، شبکه سازی و تکنولوژی را در اینجا پیدا کنید و به سادگی ثبت‌نام کنید.</p>
                     </div>
 
                     <div className="max-w-2xl mx-auto mb-12 space-y-4">
@@ -659,14 +660,14 @@ const App = () => {
                                 <input
                                     type="text"
                                     placeholder="جستجو در رویدادها..."
-                                    className="w-full pr-10 pl-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary outline-none transition shadow-sm bg-white"
+                                    className="w-full pr-10 pl-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-primary outline-none transition shadow-sm bg-white dark:bg-slate-800 dark:text-white"
                                     value={searchQuery}
                                     onChange={e => setSearchQuery(e.target.value)}
                                 />
                             </div>
                             <button 
                                 onClick={() => setShowFilters(!showFilters)}
-                                className={`p-3 rounded-xl border border-gray-200 transition shadow-sm flex items-center justify-center ${showFilters ? 'bg-primary/10 border-primary/20 text-primary' : 'bg-white text-gray-500 hover:bg-gray-50'}`}
+                                className={`p-3 rounded-xl border border-gray-200 dark:border-slate-700 transition shadow-sm flex items-center justify-center ${showFilters ? 'bg-primary/10 border-primary/20 text-primary' : 'bg-white dark:bg-slate-800 text-gray-500 hover:bg-gray-50 dark:hover:bg-slate-700'}`}
                                 title="فیلتر تاریخ"
                             >
                                 <Filter className="w-5 h-5" />
@@ -674,17 +675,17 @@ const App = () => {
                         </div>
 
                         {showFilters && (
-                            <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm animate-slideDown">
-                                <h3 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
+                            <div className="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm animate-slideDown">
+                                <h3 className="text-sm font-bold text-gray-700 dark:text-white mb-3 flex items-center gap-2">
                                     <Calendar className="w-4 h-4" />
                                     فیلتر تاریخ برگزاری
                                 </h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs text-gray-500 mb-1">از تاریخ</label>
+                                        <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">از تاریخ</label>
                                         <input 
                                             type="date" 
-                                            className="w-full border border-gray-200 rounded-lg p-2 text-sm focus:border-primary outline-none"
+                                            className="w-full border border-gray-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg p-2 text-sm focus:border-primary outline-none"
                                             value={dateFilter.start}
                                             onChange={e => setDateFilter(prev => ({ ...prev, start: e.target.value }))}
                                         />
@@ -695,10 +696,10 @@ const App = () => {
                                         )}
                                     </div>
                                     <div>
-                                        <label className="block text-xs text-gray-500 mb-1">تا تاریخ</label>
+                                        <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">تا تاریخ</label>
                                         <input 
                                             type="date" 
-                                            className="w-full border border-gray-200 rounded-lg p-2 text-sm focus:border-primary outline-none"
+                                            className="w-full border border-gray-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg p-2 text-sm focus:border-primary outline-none"
                                             value={dateFilter.end}
                                             onChange={e => setDateFilter(prev => ({ ...prev, end: e.target.value }))}
                                         />

@@ -108,9 +108,15 @@ const adjustColor = (color: string, amount: number) => {
     return '#' + color.replace(/^#/, '').replace(/../g, color => ('0'+Math.min(255, Math.max(0, parseInt(color, 16) + amount)).toString(16)).substr(-2));
 }
 
-export const applyTheme = (primaryColor: string) => {
+export const applyTheme = (primaryColor: string, isDark: boolean) => {
     const root = document.documentElement;
     root.style.setProperty('--color-primary', primaryColor);
     // Create a darker shade for hover
     root.style.setProperty('--color-primary-hover', adjustColor(primaryColor, -20));
+    
+    if (isDark) {
+        root.classList.add('dark');
+    } else {
+        root.classList.remove('dark');
+    }
 };
