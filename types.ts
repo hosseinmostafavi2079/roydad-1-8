@@ -47,3 +47,17 @@ export interface Registration {
   submittedData: Record<string, any>;
   status: 'confirmed' | 'pending' | 'canceled';
 }
+
+// New Types for System Customization
+export interface AdminUser {
+  id: string;
+  name: string;
+  phone: string;
+  password: string; // In a real app, this should be hashed
+}
+
+export interface SystemConfig {
+  appName: string;
+  primaryColor: string; // Hex Code
+  admins: AdminUser[];
+}

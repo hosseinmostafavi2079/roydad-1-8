@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
   <head>
@@ -14,7 +15,9 @@
               sans: ['Vazirmatn', 'sans-serif'],
             },
             colors: {
-              primary: '#2563eb',
+              // Dynamic colors using CSS variables
+              primary: 'var(--color-primary)', 
+              'primary-hover': 'var(--color-primary-hover)',
               secondary: '#475569',
             }
           }
@@ -22,6 +25,11 @@
       }
     </script>
     <style>
+      :root {
+        /* Default Blue Theme */
+        --color-primary: #2563eb;
+        --color-primary-hover: #1d4ed8;
+      }
       body {
         font-family: 'Vazirmatn', sans-serif;
         background-color: #f8fafc;

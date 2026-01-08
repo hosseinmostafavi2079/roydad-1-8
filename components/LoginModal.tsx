@@ -1,16 +1,17 @@
 
 import React, { useState, useEffect } from 'react';
 import { LogIn, X, Phone, MessageSquare, Key, ArrowRight, Loader2 } from 'lucide-react';
-import { UserAccount } from '../types';
+import { UserAccount, AdminUser } from '../types';
 import { enforceNumeric } from '../utils';
 
 interface LoginModalProps {
   isOpen: boolean;
   onClose: () => void;
   onLogin: (user: UserAccount) => void;
+  admins: AdminUser[];
 }
 
-const LoginModal = ({ isOpen, onClose, onLogin }: LoginModalProps) => {
+const LoginModal = ({ isOpen, onClose, onLogin, admins }: LoginModalProps) => {
   const [phone, setPhone] = useState('');
   const [authMethod, setAuthMethod] = useState<'otp' | 'password'>('otp');
   const [step, setStep] = useState<'input' | 'verify'>('input');
@@ -49,11 +50,14 @@ const LoginModal = ({ isOpen, onClose, onLogin }: LoginModalProps) => {
       setLoading(false);
       
       if (authMethod === 'password') {
-        if (phone === '09121111111' && password === 'admin') {
-          onLogin({ name: 'مدیر سیستم', phone, role: 'admin' });
+        // Check against dynamic admin list
+        const adminUser = admins.find(a => a.phone === phone && a.password === password);
+        
+        if (adminUser) {
+          onLogin({ name: adminUser.name, phone, role: 'admin' });
           onClose();
         } else {
-          alert('اطلاعات ورود اشتباه است. (تست ادمین: 09121111111 / admin)');
+          alert('اطلاعات ورود اشتباه است.');
         }
       } else {
         if (otp === '1234') {
@@ -112,14 +116,14 @@ const LoginModal = ({ isOpen, onClose, onLogin }: LoginModalProps) => {
                <div className="bg-gray-100 p-1.5 rounded-2xl flex relative">
                  <button 
                    onClick={() => setAuthMethod('otp')}
-                   className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 relative z-10 ${authMethod === 'otp' ? 'bg-white text-blue-600 shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700'}`}
+                   className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 relative z-10 ${authMethod === 'otp' ? 'bg-white text-primary shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700'}`}
                  >
                    <MessageSquare className="w-4 h-4" />
                    پیامک کد
                  </button>
                  <button 
                    onClick={() => setAuthMethod('password')}
-                   className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 relative z-10 ${authMethod === 'password' ? 'bg-white text-blue-600 shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700'}`}
+                   className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 relative z-10 ${authMethod === 'password' ? 'bg-white text-primary shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700'}`}
                  >
                    <Key className="w-4 h-4" />
                    رمز عبور
@@ -134,14 +138,14 @@ const LoginModal = ({ isOpen, onClose, onLogin }: LoginModalProps) => {
                       type="tel" 
                       dir="ltr"
                       maxLength={11}
-                      className="w-full bg-gray-50 border border-gray-200 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-2xl px-4 py-4 pl-12 outline-none transition-all duration-200 text-left font-medium text-lg placeholder:text-gray-400" 
+                      className="w-full bg-gray-50 border border-gray-200 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 rounded-2xl px-4 py-4 pl-12 outline-none transition-all duration-200 text-left font-medium text-lg placeholder:text-gray-400" 
                       placeholder="0912..."
                       value={phone}
                       onChange={e => setPhone(enforceNumeric(e.target.value))}
                       onKeyDown={handlePhoneKeyDown}
                       autoFocus
                     />
-                    <Phone className="w-5 h-5 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-blue-500" />
+                    <Phone className="w-5 h-5 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-primary" />
                  </div>
                </div>
 
@@ -154,18 +158,18 @@ const LoginModal = ({ isOpen, onClose, onLogin }: LoginModalProps) => {
                         <input 
                           type="password" 
                           dir="ltr"
-                          className="w-full bg-gray-50 border border-gray-200 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-2xl px-4 py-4 pl-12 outline-none transition-all duration-200 text-lg placeholder:text-gray-400"
+                          className="w-full bg-gray-50 border border-gray-200 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 rounded-2xl px-4 py-4 pl-12 outline-none transition-all duration-200 text-lg placeholder:text-gray-400"
                           placeholder="********"
                           value={password}
                           onChange={e => setPassword(e.target.value)}
                         />
-                        <Key className="w-5 h-5 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-blue-500" />
+                        <Key className="w-5 h-5 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-primary" />
                      </div>
                    </div>
                    <button 
                      type="submit" 
                      disabled={loading}
-                     className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-blue-500/30 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.98]"
+                     className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-primary/30 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.98]"
                    >
                      {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                         <>
@@ -184,7 +188,7 @@ const LoginModal = ({ isOpen, onClose, onLogin }: LoginModalProps) => {
                      type="button"
                      onClick={handleSendOtp}
                      disabled={loading || phone.length < 10}
-                     className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-blue-500/30 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.98]"
+                     className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-primary/30 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.98]"
                    >
                      {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'دریافت کد تایید'}
                    </button>
@@ -202,7 +206,7 @@ const LoginModal = ({ isOpen, onClose, onLogin }: LoginModalProps) => {
                   <button 
                     type="button" 
                     onClick={() => setStep('input')}
-                    className="text-blue-600 hover:bg-blue-100 p-2 rounded-xl transition-colors text-sm font-bold"
+                    className="text-primary hover:bg-blue-100 p-2 rounded-xl transition-colors text-sm font-bold"
                   >
                     ویرایش
                   </button>
@@ -214,7 +218,7 @@ const LoginModal = ({ isOpen, onClose, onLogin }: LoginModalProps) => {
                       type="text" 
                       dir="ltr"
                       maxLength={4}
-                      className="w-full text-center bg-gray-50 border border-gray-200 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-2xl py-5 outline-none text-3xl font-bold tracking-[1em] transition-all duration-200 font-mono text-gray-800 placeholder:text-gray-300" 
+                      className="w-full text-center bg-gray-50 border border-gray-200 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 rounded-2xl py-5 outline-none text-3xl font-bold tracking-[1em] transition-all duration-200 font-mono text-gray-800 placeholder:text-gray-300" 
                       value={otp}
                       onChange={e => setOtp(enforceNumeric(e.target.value))}
                       placeholder="----"
@@ -226,7 +230,7 @@ const LoginModal = ({ isOpen, onClose, onLogin }: LoginModalProps) => {
                <button 
                   type="submit" 
                   disabled={loading || otp.length < 4}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-blue-500/30 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.98]"
+                  className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-primary/30 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.98]"
                >
                   {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'تایید و ورود'}
                </button>
