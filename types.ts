@@ -8,6 +8,12 @@ export interface SchemaField {
   options?: string[];
 }
 
+export interface CancellationPolicy {
+  isAllowed: boolean;
+  deadlineHours: number; // Number of hours before event start
+  description: string;
+}
+
 export interface Event {
   id: string;
   title: string;
@@ -18,7 +24,8 @@ export interface Event {
   capacity: number;
   registeredCount: number;
   price: number;
-  rules: string;
+  rules: string; // General rules
+  cancellationPolicy: CancellationPolicy; // New specific policy
   formSchema: SchemaField[];
   isActive: boolean;
 }

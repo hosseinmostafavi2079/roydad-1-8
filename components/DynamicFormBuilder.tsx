@@ -25,15 +25,20 @@ const DynamicFormBuilder = ({ schema, onSubmit, isSubmitting }: DynamicFormBuild
             {field.label} {field.required && <span className="text-red-500">*</span>}
           </label>
           {field.type === 'select' ? (
-             <select
-               className="border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none bg-white transition-all w-full"
-               onChange={(e) => handleChange(field.name, e.target.value, field.type)}
-               required={field.required}
-               value={formData[field.name] || ''}
-             >
-               <option value="">انتخاب کنید...</option>
-               {field.options?.filter(opt => opt.trim() !== '').map(opt => <option key={opt} value={opt.trim()}>{opt.trim()}</option>)}
-             </select>
+             <div className="relative">
+               <select
+                 className="appearance-none border border-gray-300 rounded-lg p-2.5 w-full focus:ring-2 focus:ring-blue-500 outline-none bg-white transition-all text-gray-700"
+                 onChange={(e) => handleChange(field.name, e.target.value, field.type)}
+                 required={field.required}
+                 value={formData[field.name] || ''}
+               >
+                 <option value="">انتخاب کنید...</option>
+                 {field.options?.filter(opt => opt.trim() !== '').map(opt => <option key={opt} value={opt.trim()}>{opt.trim()}</option>)}
+               </select>
+               <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center px-2 text-gray-500">
+                  <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+               </div>
+             </div>
           ) : (
             <input
               type={field.type === 'number' ? 'tel' : field.type} 

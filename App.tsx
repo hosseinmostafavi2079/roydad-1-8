@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, Users, ChevronLeft, Phone, Check, CreditCard, Clock, Info, X, Plus, Trash2, Edit, Settings, LayoutDashboard, Save, ArrowRight, LogIn, LogOut, Key, MessageSquare, User, FileSpreadsheet, List, Search, Filter, AlertTriangle, XCircle } from 'lucide-react';
+import { Calendar, MapPin, Users, ChevronLeft, Phone, Check, CreditCard, Clock, Info, X, Plus, Trash2, Edit, Settings, LayoutDashboard, Save, ArrowRight, LogIn, LogOut, Key, MessageSquare, User, FileSpreadsheet, List, Search, Filter, AlertTriangle, XCircle, Share2 } from 'lucide-react';
 import { Event, Registration, UserAccount } from './types';
 import { INITIAL_EVENTS } from './data';
 import { enforceNumeric, formatDateTimeDisplay, downloadCSV, escapeCsv, formatJalaliFromIso } from './utils';
@@ -13,6 +13,8 @@ import DynamicFormBuilder from './components/DynamicFormBuilder';
 import AdminEventForm from './components/AdminEventForm';
 import AdminEventList from './components/AdminEventList';
 import AdminEventRegistrations from './components/AdminEventRegistrations';
+import UserDashboard from './components/UserDashboard';
+import ShareModal from './components/ShareModal';
 
 const App = () => {
   const [events, setEvents] = useState<Event[]>(() => {
@@ -37,6 +39,10 @@ const App = () => {
   const [showFilters, setShowFilters] = useState(false);
   const [dateFilter, setDateFilter] = useState({ start: '', end: '' });
 
+  // Share Logic State
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [eventToShare, setEventToShare] = useState<Event | null>(null);
+
   useEffect(() => {
     localStorage.setItem('app_events', JSON.stringify(events));
   }, [events]);
@@ -59,6 +65,21 @@ const App = () => {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [trackingCode, setTrackingCode] = useState('');
 
+  // URL Routing Logic (Handle Shared Links)
+  useEffect(() => {
+      const params = new URLSearchParams(window.location.search);
+      const sharedEventId = params.get('eventId');
+      if (sharedEventId) {
+          const foundEvent = events.find(e => e.id === sharedEventId);
+          if (foundEvent) {
+              setSelectedEventId(sharedEventId);
+              setView('detail');
+              // Optional: Clean URL
+              window.history.replaceState({}, '', window.location.pathname);
+          }
+      }
+  }, [events]);
+
   const selectedEvent = events.find(e => e.id === selectedEventId);
 
   const handleEventClick = (id: string) => {
@@ -77,6 +98,12 @@ const App = () => {
     setOtp('');
     setShowSuccessModal(false);
     setTrackingCode('');
+  };
+
+  const handleShareClick = (e: React.MouseEvent, event: Event) => {
+      e.stopPropagation(); // Prevent opening detail view
+      setEventToShare(event);
+      setShowShareModal(true);
   };
 
   const handleBack = () => {
@@ -148,7 +175,9 @@ const App = () => {
     });
 
     const csvContent = csvRows.join('\n');
-    downloadCSV(csvContent, `registrations-${eventTitle}-${new Date().toISOString().slice(0, 10)}.csv`);
+    const safeTitle = eventTitle.replace(/\s+/g, '-').substring(0, 30);
+    const timestamp = Date.now();
+    downloadCSV(csvContent, `registrations-${safeTitle}-${timestamp}.csv`);
   };
 
   const handleLoginSuccess = (userData: UserAccount) => {
@@ -257,8 +286,17 @@ const App = () => {
               <div 
                 key={event.id} 
                 onClick={() => handleEventClick(event.id)}
-                className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-2xl hover:border-blue-200 hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col h-full"
+                className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-2xl hover:border-blue-200 hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col h-full relative"
               >
+                {/* Share Button on Card */}
+                <button 
+                    onClick={(e) => handleShareClick(e, event)}
+                    className="absolute top-4 left-4 z-10 p-2 bg-white/80 hover:bg-white text-gray-700 hover:text-blue-600 rounded-full backdrop-blur-sm shadow-sm transition-all duration-300 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0"
+                    title="اشتراک‌گذاری"
+                >
+                    <Share2 className="w-4 h-4" />
+                </button>
+
                 <div className="aspect-video w-full overflow-hidden relative">
                   <img 
                     src={event.image} 
@@ -305,110 +343,6 @@ const App = () => {
     </div>
   );
 
-  const renderUserDashboard = () => {
-    if (!user) return null;
-    const userRegs = registrations.filter(r => r.userPhone === user.phone);
-
-    return (
-      <div className="animate-fadeIn max-w-4xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-black text-gray-900 flex items-center gap-3">
-            <List className="w-8 h-8 text-blue-600" />
-            رویدادهای من
-            </h2>
-            <button onClick={() => setView('list')} className="text-sm font-bold text-blue-600 hover:bg-blue-50 px-4 py-2 rounded-xl transition">
-                بازگشت به لیست
-            </button>
-        </div>
-        
-        {userRegs.length === 0 ? (
-          <div className="text-center py-16 bg-white rounded-[2rem] border border-dashed border-gray-300">
-            <div className="bg-blue-50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-               <Calendar className="w-12 h-12 text-blue-500" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-800 mb-3">هنوز در رویدادی ثبت‌نام نکرده‌اید</h3>
-            <p className="text-gray-500 mb-8 max-w-md mx-auto">بهترین رویدادهای تخصصی و آموزشی را مرور کنید و همین حالا جای خود را رزرو کنید.</p>
-            <button onClick={() => setView('list')} className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg hover:shadow-blue-500/30">
-              مشاهده لیست رویدادها
-            </button>
-          </div>
-        ) : (
-          <div className="grid gap-6">
-             {userRegs.map(reg => {
-                const event = events.find(e => e.id === reg.eventId);
-                const isCanceled = reg.status === 'canceled';
-
-                return (
-                 <div key={reg.id} className={`bg-white p-6 rounded-[2rem] shadow-sm border transition-all ${isCanceled ? 'border-red-100 bg-red-50/30' : 'border-gray-100 hover:border-blue-200 hover:shadow-md'}`}>
-                   
-                   {/* Header: Title & Status */}
-                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-gray-100 pb-4">
-                        <div className="flex items-center gap-4">
-                             <div className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 ${isCanceled ? 'bg-red-100 text-red-500' : 'bg-blue-100 text-blue-600'}`}>
-                                 {isCanceled ? <XCircle className="w-6 h-6" /> : <Check className="w-6 h-6" />}
-                             </div>
-                             <div>
-                                <h3 className={`font-bold text-lg ${isCanceled ? 'text-gray-500 line-through decoration-red-500' : 'text-gray-900'}`}>{reg.eventTitle}</h3>
-                                {event && (
-                                    <div className="text-xs text-gray-500 mt-1 flex items-center gap-2">
-                                        <Clock className="w-3 h-3" />
-                                        {formatDateTimeDisplay(event.dateTime)}
-                                    </div>
-                                )}
-                             </div>
-                        </div>
-                        <div>
-                             {isCanceled ? (
-                                 <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-100 text-red-700 text-sm font-bold">
-                                     <AlertTriangle className="w-4 h-4" />
-                                     لغو شده
-                                 </span>
-                             ) : (
-                                 <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-green-100 text-green-700 text-sm font-bold shadow-sm">
-                                     <Check className="w-4 h-4" />
-                                     ثبت‌نام قطعی
-                                 </span>
-                             )}
-                        </div>
-                   </div>
-
-                   {/* Body: Details */}
-                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                        <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                             <span className="text-xs text-gray-500 block mb-1">کد رهگیری</span>
-                             <span className="font-mono font-bold text-lg text-gray-800 tracking-wider">{reg.trackingCode}</span>
-                        </div>
-                        <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                             <span className="text-xs text-gray-500 block mb-1">تاریخ ثبت‌نام</span>
-                             <span className="font-bold text-sm text-gray-800">{reg.registrationDate}</span>
-                        </div>
-                        <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                             <span className="text-xs text-gray-500 block mb-1">نام شرکت‌کننده</span>
-                             <span className="font-bold text-sm text-gray-800">{reg.userName}</span>
-                        </div>
-                   </div>
-
-                   {/* Footer: Actions */}
-                   {!isCanceled && (
-                       <div className="flex justify-end pt-2">
-                           <button 
-                             onClick={() => handleCancelRegistration(reg.id, reg.eventId)}
-                             className="text-red-500 hover:bg-red-50 hover:text-red-700 px-4 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2"
-                           >
-                               <X className="w-4 h-4" />
-                               لغو ثبت‌نام
-                           </button>
-                       </div>
-                   )}
-                 </div>
-               );
-             })}
-          </div>
-        )}
-      </div>
-    );
-  };
-
   const renderDetail = () => {
     if (!selectedEvent) return null;
 
@@ -417,13 +351,22 @@ const App = () => {
 
     return (
       <div className="animate-fadeIn">
-        <button 
-          onClick={handleBack}
-          className="mb-6 flex items-center gap-2 text-gray-500 hover:text-gray-900 transition font-bold"
-        >
-          <ChevronLeft className="w-5 h-5" />
-          بازگشت به لیست رویدادها
-        </button>
+        <div className="flex items-center justify-between mb-6">
+            <button 
+              onClick={handleBack}
+              className="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition font-bold"
+            >
+              <ChevronLeft className="w-5 h-5" />
+              بازگشت به لیست رویدادها
+            </button>
+            <button 
+                onClick={(e) => handleShareClick(e, selectedEvent)}
+                className="flex items-center gap-2 text-blue-600 bg-blue-50 px-4 py-2 rounded-xl hover:bg-blue-100 transition font-bold"
+            >
+                <Share2 className="w-4 h-4" />
+                اشتراک‌گذاری
+            </button>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
@@ -659,6 +602,7 @@ const App = () => {
         </header>
 
         <LoginModal isOpen={showLoginModal} onClose={() => setShowLoginModal(false)} onLogin={handleLoginSuccess} />
+        {eventToShare && <ShareModal isOpen={showShareModal} onClose={() => setShowShareModal(false)} event={eventToShare} />}
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             {view === 'list' && (
@@ -741,7 +685,7 @@ const App = () => {
                 </>
             )}
             {view === 'detail' && renderDetail()}
-            {view === 'user_dashboard' && renderUserDashboard()}
+            {view === 'user_dashboard' && user && <UserDashboard user={user} registrations={registrations} events={events} onCancelRegistration={handleCancelRegistration} onBack={() => setView('list')} />}
             {view === 'admin_list' && <AdminEventList events={events} registrations={registrations} onCreate={() => setView('admin_create')} onEdit={(id) => { setSelectedEventId(id); setView('admin_edit'); }} onDelete={handleDeleteEvent} onExport={handleExportRegistrations} onViewRegistrations={(id) => { setSelectedEventId(id); setView('admin_registrations'); }} />}
             {view === 'admin_create' && <AdminEventForm onSave={handleAdminSave} onCancel={() => setView('admin_list')} />}
             {view === 'admin_edit' && <AdminEventForm initialData={selectedEvent} onSave={handleAdminSave} onCancel={() => setView('admin_list')} />}

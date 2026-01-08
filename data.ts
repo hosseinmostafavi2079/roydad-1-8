@@ -12,7 +12,12 @@ export const INITIAL_EVENTS: Event[] = [
     capacity: 200,
     registeredCount: 180,
     price: 500000,
-    rules: 'همراه داشتن کارت شناسایی الزامی است. کنسلی تا ۴۸ ساعت قبل امکان‌پذیر است.',
+    rules: 'همراه داشتن کارت شناسایی الزامی است.',
+    cancellationPolicy: {
+        isAllowed: true,
+        deadlineHours: 48,
+        description: 'امکان انصراف و عودت کامل وجه تا ۴۸ ساعت قبل از شروع رویداد وجود دارد.'
+    },
     isActive: true,
     formSchema: [
       { id: 'f1', name: 'job_title', label: 'عنوان شغلی', type: 'text', required: true },
@@ -30,6 +35,11 @@ export const INITIAL_EVENTS: Event[] = [
     registeredCount: 10,
     price: 0,
     rules: 'لینک کلاس ۱۵ دقیقه قبل از شروع ارسال می‌شود.',
+    cancellationPolicy: {
+        isAllowed: false,
+        deadlineHours: 0,
+        description: 'این رویداد امکان انصراف ندارد.'
+    },
     isActive: true,
     formSchema: [
       { id: 'f1', name: 'github_id', label: 'آیدی گیت‌هاب', type: 'text', required: true }

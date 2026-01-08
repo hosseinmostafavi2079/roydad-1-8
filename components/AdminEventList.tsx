@@ -1,6 +1,6 @@
 
 import React, { useState, useMemo } from 'react';
-import { Plus, Edit, Trash2, FileSpreadsheet, Search, Filter, TrendingUp, Users, Calendar, MoreHorizontal, BarChart3, CheckCircle2, XCircle, AlertCircle, Eye } from 'lucide-react';
+import { Plus, Edit, Trash2, FileSpreadsheet, Search, Filter, TrendingUp, Users, Calendar, BarChart3, CheckCircle2, XCircle, AlertCircle, Eye, MapPin, Clock } from 'lucide-react';
 import { Event, Registration } from '../types';
 import { formatDateTimeDisplay, toPersianDigits } from '../utils';
 
@@ -41,8 +41,8 @@ const AdminEventList = ({ events, registrations, onCreate, onEdit, onDelete, onE
   return (
     <div className="animate-fadeIn space-y-8">
       {/* Header & Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow">
           <div className="bg-blue-50 p-3 rounded-xl text-blue-600">
             <Calendar className="w-6 h-6" />
           </div>
@@ -51,7 +51,7 @@ const AdminEventList = ({ events, registrations, onCreate, onEdit, onDelete, onE
             <p className="text-2xl font-black text-gray-900">{toPersianDigits(stats.totalEvents)}</p>
           </div>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow">
           <div className="bg-green-50 p-3 rounded-xl text-green-600">
             <TrendingUp className="w-6 h-6" />
           </div>
@@ -60,7 +60,7 @@ const AdminEventList = ({ events, registrations, onCreate, onEdit, onDelete, onE
             <p className="text-2xl font-black text-gray-900">{toPersianDigits(stats.activeEvents)}</p>
           </div>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow">
           <div className="bg-purple-50 p-3 rounded-xl text-purple-600">
             <Users className="w-6 h-6" />
           </div>
@@ -69,7 +69,7 @@ const AdminEventList = ({ events, registrations, onCreate, onEdit, onDelete, onE
             <p className="text-2xl font-black text-gray-900">{toPersianDigits(stats.totalRegistrations)}</p>
           </div>
         </div>
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow">
           <div className="bg-orange-50 p-3 rounded-xl text-orange-600">
             <BarChart3 className="w-6 h-6" />
           </div>
@@ -81,14 +81,14 @@ const AdminEventList = ({ events, registrations, onCreate, onEdit, onDelete, onE
       </div>
 
       {/* Action Bar */}
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4 bg-white p-4 rounded-2xl border border-gray-200 shadow-sm">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-4 bg-white p-4 rounded-2xl border border-gray-200 shadow-sm sticky top-20 z-10 backdrop-blur-md bg-white/90 supports-[backdrop-filter]:bg-white/60">
         <div className="flex items-center gap-3 w-full md:w-auto">
           <div className="relative flex-grow md:flex-grow-0">
             <Search className="absolute right-3 top-3 text-gray-400 w-5 h-5" />
             <input 
               type="text" 
               placeholder="جستجوی رویداد..." 
-              className="w-full md:w-64 pl-4 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+              className="w-full md:w-64 pl-4 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition text-sm"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -96,19 +96,19 @@ const AdminEventList = ({ events, registrations, onCreate, onEdit, onDelete, onE
           <div className="flex bg-gray-100 p-1 rounded-xl">
              <button 
                 onClick={() => setStatusFilter('all')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-bold transition ${statusFilter === 'all' ? 'bg-white shadow-sm text-gray-800' : 'text-gray-500 hover:text-gray-700'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${statusFilter === 'all' ? 'bg-white shadow-sm text-gray-800' : 'text-gray-500 hover:text-gray-700'}`}
              >
                 همه
              </button>
              <button 
                 onClick={() => setStatusFilter('active')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-bold transition ${statusFilter === 'active' ? 'bg-white shadow-sm text-green-600' : 'text-gray-500 hover:text-gray-700'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${statusFilter === 'active' ? 'bg-white shadow-sm text-green-600' : 'text-gray-500 hover:text-gray-700'}`}
              >
                 فعال
              </button>
              <button 
                 onClick={() => setStatusFilter('draft')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-bold transition ${statusFilter === 'draft' ? 'bg-white shadow-sm text-gray-600' : 'text-gray-500 hover:text-gray-700'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${statusFilter === 'draft' ? 'bg-white shadow-sm text-gray-600' : 'text-gray-500 hover:text-gray-700'}`}
              >
                 پیش‌نویس
              </button>
@@ -117,165 +117,151 @@ const AdminEventList = ({ events, registrations, onCreate, onEdit, onDelete, onE
 
         <button 
           onClick={onCreate}
-          className="w-full md:w-auto bg-gray-900 text-white px-6 py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-black transition shadow-lg shadow-gray-200 font-bold active:scale-95"
+          className="w-full md:w-auto bg-gray-900 text-white px-6 py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-black transition shadow-lg shadow-gray-200 font-bold active:scale-95 text-sm"
         >
-          <Plus className="w-5 h-5" />
+          <Plus className="w-4 h-4" />
           رویداد جدید
         </button>
       </div>
 
-      {/* Data Grid */}
-      <div className="bg-white rounded-[2rem] shadow-sm border border-gray-200 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-right">
-            <thead className="bg-gray-50/50 border-b border-gray-100 text-gray-500 text-sm">
-              <tr>
-                <th className="px-6 py-5 font-bold">مشخصات رویداد</th>
-                <th className="px-6 py-5 font-bold text-center">وضعیت</th>
-                <th className="px-6 py-5 font-bold">زمان برگزاری</th>
-                <th className="px-6 py-5 font-bold">آمار شرکت‌کنندگان</th>
-                <th className="px-6 py-5 font-bold">وضعیت ظرفیت</th>
-                <th className="px-6 py-5 font-bold">قیمت</th>
-                <th className="px-6 py-5 font-bold text-left">عملیات</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {filteredEvents.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="text-center py-16 text-gray-400">
-                    <div className="flex flex-col items-center gap-2">
-                        <Search className="w-10 h-10 opacity-20" />
-                        <span>هیچ رویدادی یافت نشد.</span>
+      {/* Card Grid Layout */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {filteredEvents.length === 0 ? (
+            <div className="col-span-full text-center py-20 bg-white rounded-[2rem] border-2 border-dashed border-gray-200">
+                <div className="flex flex-col items-center gap-4">
+                    <div className="bg-gray-50 p-4 rounded-full">
+                        <Search className="w-12 h-12 text-gray-300" />
                     </div>
-                  </td>
-                </tr>
-              ) : (
-                filteredEvents.map(event => {
-                  const percent = Math.min(100, Math.round((event.registeredCount / event.capacity) * 100));
-                  
-                  // Calculate Stats
-                  const eventRegs = registrations.filter(r => r.eventId === event.id);
-                  const confirmed = eventRegs.filter(r => r.status === 'confirmed').length;
-                  const canceled = eventRegs.filter(r => r.status === 'canceled').length;
-                  const pending = eventRegs.filter(r => r.status === 'pending').length;
+                    <span className="text-gray-500 font-medium">هیچ رویدادی با این مشخصات یافت نشد.</span>
+                </div>
+            </div>
+          ) : (
+            filteredEvents.map(event => {
+                const percent = Math.min(100, Math.round((event.registeredCount / event.capacity) * 100));
+                
+                // Calculate Stats
+                const eventRegs = registrations.filter(r => r.eventId === event.id);
+                const confirmed = eventRegs.filter(r => r.status === 'confirmed').length;
+                const canceled = eventRegs.filter(r => r.status === 'canceled').length;
+                const pending = eventRegs.filter(r => r.status === 'pending').length;
 
-                  return (
-                    <tr key={event.id} className="group hover:bg-blue-50/30 transition-colors duration-200">
-                      <td className="px-6 py-4">
-                        <div 
-                          className="flex items-center gap-4 cursor-pointer group/item" 
-                          onClick={() => onViewRegistrations(event.id)}
-                          title="مشاهده جزئیات ثبت‌نام"
-                        >
-                          <div className="w-14 h-14 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 flex-shrink-0 group-hover/item:border-blue-400 transition-colors">
-                              <img src={event.image} className="w-full h-full object-cover" alt="" onError={(e) => (e.currentTarget.src = 'https://via.placeholder.com/150')} />
-                          </div>
-                          <div>
-                              <span className="font-bold text-gray-800 text-sm block mb-1 truncate max-w-[200px] group-hover/item:text-blue-600 transition-colors">{event.title}</span>
-                              <span className="text-xs text-gray-500 flex items-center gap-1">
-                                <Users className="w-3 h-3" />
-                                {toPersianDigits(event.registeredCount)} نفر ثبت‌نام
-                              </span>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 text-center">
-                         {event.isActive ? (
-                             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-green-50 text-green-700 border border-green-100">
-                                <CheckCircle2 className="w-3.5 h-3.5" />
-                                <span className="text-xs font-bold">فعال</span>
-                             </div>
-                         ) : (
-                             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gray-100 text-gray-600 border border-gray-200">
-                                <XCircle className="w-3.5 h-3.5" />
-                                <span className="text-xs font-bold">پیش‌نویس</span>
-                             </div>
-                         )}
-                      </td>
-                      <td className="px-6 py-4">
-                          <div className="text-sm font-medium text-gray-700">{formatDateTimeDisplay(event.dateTime).split(' - ')[0]}</div>
-                          <div className="text-xs text-gray-400 mt-1">{formatDateTimeDisplay(event.dateTime).split(' - ')[1]}</div>
-                      </td>
-                      {/* Stats Column */}
-                      <td className="px-6 py-4">
-                          <div className="flex flex-col gap-1.5">
-                             <div className="flex items-center justify-between text-xs bg-green-50 text-green-700 px-2 py-1 rounded-md border border-green-100" title="تایید شده">
-                                 <span className="flex items-center gap-1"><CheckCircle2 className="w-3 h-3"/> تایید</span>
-                                 <span className="font-bold">{toPersianDigits(confirmed)}</span>
-                             </div>
-                             {canceled > 0 && (
-                                 <div className="flex items-center justify-between text-xs bg-red-50 text-red-700 px-2 py-1 rounded-md border border-red-100" title="لغو شده">
-                                     <span className="flex items-center gap-1"><XCircle className="w-3 h-3"/> لغو</span>
-                                     <span className="font-bold">{toPersianDigits(canceled)}</span>
-                                 </div>
-                             )}
-                             {pending > 0 && (
-                                 <div className="flex items-center justify-between text-xs bg-amber-50 text-amber-700 px-2 py-1 rounded-md border border-amber-100" title="در انتظار">
-                                     <span className="flex items-center gap-1"><AlertCircle className="w-3 h-3"/> انتظار</span>
-                                     <span className="font-bold">{toPersianDigits(pending)}</span>
-                                 </div>
-                             )}
-                             {canceled === 0 && pending === 0 && confirmed === 0 && (
-                                 <span className="text-xs text-gray-400 text-center">-</span>
-                             )}
-                          </div>
-                      </td>
-                      <td className="px-6 py-4 align-middle">
-                        <div className="w-32">
-                            <div className="flex justify-between text-xs mb-1.5 font-medium">
-                                <span className="text-gray-700">{toPersianDigits(percent)}٪</span>
-                                <span className="text-gray-400">{toPersianDigits(event.capacity)} ظرفیت</span>
+                return (
+                    <div key={event.id} className="bg-white rounded-[1.5rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col overflow-hidden">
+                        {/* Image Header */}
+                        <div className="relative h-48 overflow-hidden">
+                            <img 
+                                src={event.image} 
+                                alt={event.title} 
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onError={(e) => (e.currentTarget.src = 'https://via.placeholder.com/400x200?text=No+Image')} 
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                            
+                            {/* Top Badges */}
+                            <div className="absolute top-4 right-4 flex gap-2">
+                                {event.isActive ? (
+                                    <span className="bg-white/90 backdrop-blur-md text-green-700 text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                                        <CheckCircle2 className="w-3 h-3" /> فعال
+                                    </span>
+                                ) : (
+                                    <span className="bg-white/90 backdrop-blur-md text-gray-600 text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                                        <XCircle className="w-3 h-3" /> پیش‌نویس
+                                    </span>
+                                )}
                             </div>
-                            <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
-                                <div 
-                                    className={`h-full rounded-full transition-all duration-500 ${percent >= 100 ? 'bg-red-500' : percent > 80 ? 'bg-orange-500' : 'bg-blue-500'}`} 
-                                    style={{ width: `${percent}%` }}
-                                />
+
+                            <div className="absolute bottom-4 right-4 text-white">
+                                <h3 className="font-bold text-lg leading-tight shadow-black drop-shadow-md truncate w-64">{event.title}</h3>
+                                <div className="flex items-center gap-3 text-xs mt-1 text-white/90 font-medium">
+                                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3"/> {formatDateTimeDisplay(event.dateTime).split(' - ')[0]}</span>
+                                    <span className="flex items-center gap-1"><MapPin className="w-3 h-3"/> {event.location}</span>
+                                </div>
                             </div>
                         </div>
-                      </td>
-                      <td className="px-6 py-4 text-sm font-bold text-gray-800">
-                        {event.price === 0 ? <span className="text-green-600">رایگان</span> : `${event.price.toLocaleString()} ت`}
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center justify-end gap-2">
-                           <button 
-                            onClick={() => onViewRegistrations(event.id)}
-                            className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all"
-                            title="مشاهده شرکت‌کنندگان"
-                          >
-                            <Eye className="w-4.5 h-4.5" />
-                          </button>
-                           <button 
-                            onClick={() => onExport(event.id, event.title)}
-                            className="p-2 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-xl transition-all"
-                            title="خروجی اکسل"
-                          >
-                            <FileSpreadsheet className="w-4.5 h-4.5" />
-                          </button>
-                          <button 
-                            onClick={() => onEdit(event.id)}
-                            className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
-                            title="ویرایش"
-                          >
-                            <Edit className="w-4.5 h-4.5" />
-                          </button>
-                          <button 
-                             onClick={() => onDelete(event.id)}
-                             className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all"
-                             title="حذف"
-                          >
-                            <Trash2 className="w-4.5 h-4.5" />
-                          </button>
+
+                        {/* Body */}
+                        <div className="p-5 flex-grow flex flex-col gap-4">
+                            
+                            {/* Capacity Progress */}
+                            <div>
+                                <div className="flex justify-between text-xs mb-1.5 font-bold text-gray-500">
+                                    <span>ظرفیت پر شده</span>
+                                    <span>{toPersianDigits(percent)}٪</span>
+                                </div>
+                                <div className="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                                    <div 
+                                        className={`h-full rounded-full transition-all duration-700 ${percent >= 100 ? 'bg-red-500' : percent > 80 ? 'bg-orange-500' : 'bg-blue-500'}`} 
+                                        style={{ width: `${percent}%` }}
+                                    />
+                                </div>
+                                <div className="flex justify-between mt-1 text-[10px] text-gray-400">
+                                    <span>{toPersianDigits(event.registeredCount)} نفر</span>
+                                    <span>{toPersianDigits(event.capacity)} نفر</span>
+                                </div>
+                            </div>
+
+                            {/* Mini Stats Grid */}
+                            <div className="grid grid-cols-3 gap-2">
+                                <div className="bg-green-50 rounded-xl p-2 text-center border border-green-100">
+                                    <span className="block text-[10px] text-green-600/80 font-bold mb-0.5">تایید شده</span>
+                                    <span className="block text-lg font-black text-green-700 leading-none">{toPersianDigits(confirmed)}</span>
+                                </div>
+                                <div className="bg-amber-50 rounded-xl p-2 text-center border border-amber-100">
+                                    <span className="block text-[10px] text-amber-600/80 font-bold mb-0.5">در انتظار</span>
+                                    <span className="block text-lg font-black text-amber-700 leading-none">{toPersianDigits(pending)}</span>
+                                </div>
+                                <div className="bg-red-50 rounded-xl p-2 text-center border border-red-100">
+                                    <span className="block text-[10px] text-red-600/80 font-bold mb-0.5">لغو شده</span>
+                                    <span className="block text-lg font-black text-red-700 leading-none">{toPersianDigits(canceled)}</span>
+                                </div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between text-xs font-bold text-gray-500 bg-gray-50 p-2 rounded-lg border border-gray-100">
+                                <span>قیمت بلیط:</span>
+                                <span className={event.price === 0 ? "text-green-600" : "text-gray-800"}>
+                                    {event.price === 0 ? 'رایگان' : `${event.price.toLocaleString()} تومان`}
+                                </span>
+                            </div>
                         </div>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+
+                        {/* Actions Footer */}
+                        <div className="p-4 border-t border-gray-100 bg-gray-50/50 flex items-center justify-between gap-2">
+                            <button 
+                                onClick={() => onViewRegistrations(event.id)}
+                                className="flex-1 bg-white border border-gray-200 text-gray-600 hover:text-indigo-600 hover:border-indigo-200 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md"
+                            >
+                                <Eye className="w-3.5 h-3.5" />
+                                لیست نفرات
+                            </button>
+                            <div className="w-px h-6 bg-gray-200"></div>
+                            <div className="flex items-center gap-1">
+                                <button 
+                                    onClick={() => onExport(event.id, event.title)}
+                                    className="p-2 text-green-600 bg-green-50 hover:bg-green-100 border border-green-200 rounded-xl transition-all"
+                                    title="خروجی اکسل"
+                                >
+                                    <FileSpreadsheet className="w-4 h-4" />
+                                </button>
+                                <button 
+                                    onClick={() => onEdit(event.id)}
+                                    className="p-2 text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition-all"
+                                    title="ویرایش"
+                                >
+                                    <Edit className="w-4 h-4" />
+                                </button>
+                                <button 
+                                    onClick={() => onDelete(event.id)}
+                                    className="p-2 text-red-500 bg-white hover:bg-red-50 border border-gray-200 hover:border-red-200 rounded-xl transition-all"
+                                    title="حذف"
+                                >
+                                    <Trash2 className="w-4 h-4" />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            })
+          )}
       </div>
     </div>
   );
