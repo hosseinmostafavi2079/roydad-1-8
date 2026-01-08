@@ -1,0 +1,42 @@
+
+export interface SchemaField {
+  id: string;
+  name: string;
+  label: string;
+  type: 'text' | 'number' | 'email' | 'select';
+  required: boolean;
+  options?: string[];
+}
+
+export interface Event {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  dateTime: string;
+  location: string;
+  capacity: number;
+  registeredCount: number;
+  price: number;
+  rules: string;
+  formSchema: SchemaField[];
+  isActive: boolean;
+}
+
+export interface UserAccount {
+  name: string;
+  phone: string;
+  role: 'admin' | 'user';
+}
+
+export interface Registration {
+  id: string;
+  eventId: string;
+  eventTitle: string;
+  userPhone: string;
+  userName: string;
+  registrationDate: string;
+  trackingCode: string;
+  submittedData: Record<string, any>;
+  status: 'confirmed' | 'pending' | 'canceled';
+}
